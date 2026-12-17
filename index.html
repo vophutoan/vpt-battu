@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bát Tự Phú Toàn — Lá số Tứ Trụ, vận hạn năm tháng ngày giờ</title>
+<meta name="description" content="Lập lá số Bát Tự Tứ Trụ theo ngày giờ sinh: luận giải dễ hiểu, ngũ hành, dụng thần, đại vận, vận năm tháng ngày giờ, chọn ngày đẹp làm việc lớn. Tính ngay trên máy, không gửi dữ liệu.">
+<meta property="og:title" content="Bát Tự Phú Toàn — Lá số Tứ Trụ và vận hạn">
+<meta property="og:description" content="Luận giải Bát Tự dễ hiểu cho người mới, vận hạn năm tháng ngày giờ và chọn ngày đẹp làm việc lớn theo lá số.">
+<meta property="og:type" content="website">
+<style>
+:root{--bg:#faf6ef;--card:#fff;--ink:#2b2118;--muted:#7a6a58;--line:#e8dcc8;--red:#a52a1e;--gold:#b8860b;--accent:#8c2f1b;--good:#2e7d32;--bad:#b00020}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.55}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+header{text-align:center;padding:22px 10px 8px}
+header .brand{color:var(--red);font-weight:800;letter-spacing:.14em;font-size:13px;text-transform:uppercase}
+h1{margin:6px 0 2px;font-size:34px;line-height:1.15;color:var(--accent)}
+.sub{color:var(--muted);margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0;box-shadow:0 2px 10px rgba(120,80,20,.06)}
+h2{margin:0 0 12px;font-size:21px;color:var(--accent)}
+h3{margin:18px 0 8px;font-size:18px;color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+label{display:block;font-size:14px;font-weight:600;color:var(--muted);margin-bottom:4px}
+input,select{width:100%;padding:11px 12px;font-size:17px;border:1px solid #d8c9a8;border-radius:10px;background:#fffdf8;color:var(--ink)}
+.check{display:flex;gap:8px;align-items:center;margin-top:14px;font-size:16px}
+.check input{width:20px;height:20px}
+button{padding:12px 16px;font-size:16.5px;font-weight:700;color:#fff;background:linear-gradient(180deg,#b03a24,#8c2f1b);border:0;border-radius:12px;cursor:pointer}
+button:active{transform:translateY(1px)}
+button.big{margin-top:16px;width:100%;padding:14px;font-size:18px}
+button.ghost{background:#fff;color:var(--accent);border:1.5px solid var(--accent)}
+button.small{padding:7px 12px;font-size:14.5px;border-radius:9px}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.err{color:var(--bad);font-weight:600;margin-top:10px;display:none}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.pillar{border:1px solid var(--line);border-radius:14px;padding:14px 8px;text-align:center;background:#fffdf8}
+.pillar.day{border:2px solid var(--red);background:#fdf3ec}
+.pillar .pos{font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.pillar .can,.pillar .chi{font-size:34px;font-weight:800;line-height:1.25}
+.pillar .meta{font-size:14px;color:var(--muted)}
+.pillar .tt{display:inline-block;margin-top:6px;background:#f3e5c8;border-radius:999px;padding:2px 10px;font-size:14px;font-weight:700;color:#7a5410}
+.pillar .row{font-size:14.5px;margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+.pillar .row b{color:var(--accent)}
+.el-Mộc{color:#2e7d32}.el-Hỏa{color:#c62828}.el-Thổ{color:#8d6e00}.el-Kim{color:#6d6d6d}.el-Thủy{color:#1565c0}
+.bg-Mộc{background:#43a047}.bg-Hỏa{background:#e53935}.bg-Thổ{background:#c9a227}.bg-Kim{background:#9e9e9e}.bg-Thủy{background:#1e88e5}
+.nhatchu{text-align:center;font-size:19px;margin:4px 0 14px}
+.nhatchu b{color:var(--red);font-size:23px}
+.warn{background:#fff7e0;border:1px solid #ecd28a;border-radius:12px;padding:12px 16px;margin:10px 0}
+.warn b{color:#8a6100}
+.info{color:var(--muted);font-size:15.5px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.tabs button{background:#fff;color:var(--accent);border:1.5px solid #d8c9a8;padding:10px 16px}
+.tabs button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.bars{margin:10px 0}
+.bar-row{display:grid;grid-template-columns:52px 1fr 118px;align-items:center;gap:10px;margin:7px 0}
+.bar-track{height:20px;background:#f1e7d2;border-radius:10px;overflow:hidden}
+.bar-fill{height:100%;border-radius:10px;min-width:0}
+.bar-val{font-size:15px;color:var(--muted);text-align:left;white-space:nowrap}
+.bar-pct{display:inline-block;width:44px;text-align:right;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{border-radius:999px;padding:4px 14px;font-weight:700;font-size:15px;border:1px solid var(--line);background:#fffdf8}
+.chip.dung{background:#e6f4ea;border-color:#9ccc9c;color:#1b5e20}
+.chip.hy{background:#eef6ee;color:#2e7d32}
+.chip.ky{background:#fdecea;border-color:#f2b8b5;color:#8e1414}
+.score-big{font-size:52px;font-weight:800;line-height:1;color:var(--accent);white-space:nowrap}
+.score-unit{font-size:22px;font-weight:700;margin-left:6px}
+.score-band{font-size:19px;font-weight:700}
+.score-head{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+table{width:100%;min-width:560px;border-collapse:collapse;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-size:13.5px;text-transform:uppercase;letter-spacing:.05em}
+tr.cur td{background:#fdf3ec;font-weight:700}
+tr.best td{background:#e6f4ea}
+tr.worst td{background:#fdecea}
+.tblwrap{overflow-x:auto}
+th{white-space:nowrap}
+.tbl-dv td:nth-child(2),.tbl-dv td:nth-child(3),.tbl-dv td:nth-child(4){white-space:nowrap}
+.tbl-dv td:nth-child(5){white-space:nowrap}
+.tbl-dv .btn-hoagiai{margin-left:8px}
+@media(max-width:760px){.tbl-dv{font-size:13px}.tbl-dv th,.tbl-dv td{padding:7px 4px}.tbl-dv .btn-hoagiai{padding:3px 9px;font-size:12.5px;margin-left:6px}}
+@media(max-width:640px){.tbl-dv{font-size:12.5px;table-layout:fixed;width:100%}.tbl-dv th,.tbl-dv td{padding:7px 3px;overflow-wrap:break-word}.tbl-dv th{font-size:10.5px;letter-spacing:0}.tbl-dv th:nth-child(1){width:18%}.tbl-dv th:nth-child(2){width:20%}.tbl-dv th:nth-child(3){width:24%}.tbl-dv th:nth-child(4){width:10%}.tbl-dv th:nth-child(5){width:28%}.tbl-dv td:nth-child(5){white-space:normal}.tbl-dv .btn-hoagiai{display:block;margin:4px 0 0;padding:3px 9px;font-size:12px}}
+.pts{font-weight:800}
+.pts.good{color:var(--good)}.pts.mid{color:#8a6100}.pts.bad{color:var(--bad)}
+.cal-head{text-align:center;margin-top:6px}
+.cal-head .cal-title{font-family:Georgia,'Times New Roman',serif;font-size:21px;font-weight:700;color:#c8102e}
+.cal-legend{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:13.5px;font-weight:700;margin-top:4px}
+.cal-legend .lg-good{color:#0a7a28}.cal-legend .lg-mid{color:#7a4a21}.cal-legend .lg-bad{color:#d40000}
+.cal{container-type:inline-size;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:10px;background:#fffdf8;border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 2px 10px rgba(120,80,20,.06)}
+.cal .dow{text-align:center;font-size:14px;font-weight:700;color:#c8102e;padding:6px 0;border-bottom:2px solid #e8a317}
+.cal button{min-width:0;position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:104px;padding:8px 10px;border-radius:12px;color:var(--ink);border:1.5px solid #d6c9b0;background:#fffdf5;line-height:1.2;text-align:left;font-weight:400}
+.cal button:hover{background:#fff3d6}
+.cal button.adjacent{opacity:.55}
+.cal button.today{outline:3px dashed #c8102e;outline-offset:-4px}
+.cal button.sel{border:2.5px solid #c8102e;background:#ffe9ec;box-shadow:inset 0 0 0 1px #e8a317}
+.cal-day{font-size:23px;font-weight:800;line-height:1.1;color:#1447a6;font-variant-numeric:lining-nums}
+.cal-day.sun{color:#d40000}
+.cal-pillar{font-size:clamp(10.5px,1.7cqw,14px);font-weight:700;color:#0a7a28;max-width:100%;overflow-wrap:break-word}
+.cal-mark{position:absolute;top:5px;right:8px;font-size:19px;font-weight:800;line-height:1}
+.cal-mark.good{color:#0a7a28}.cal-mark.mid{color:#7a4a21}.cal-mark.bad{color:#d40000}
+.cal-score{margin-top:auto;font-size:13px;font-weight:800;line-height:1;padding:3px 7px;border-radius:999px;border:1.5px solid currentColor;white-space:nowrap;font-variant-numeric:lining-nums}
+.cal-score.good{color:#0a7a28;background:#e3f5e8}
+.cal-score.mid{color:#7a4a21;background:#fff3d6}
+.cal-score.bad{color:#d40000;background:#fde8e8}
+.cal-tt{font-size:clamp(10px,1.55cqw,13px);font-weight:700;color:#7a4a21;max-width:100%;overflow-wrap:break-word;margin-top:3px}
+.cal-note{text-align:center;margin-top:8px}
+.gd-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.gd-card{position:relative;text-align:left;background:#fffdf5;border:1.5px solid #d6c9b0;border-radius:12px;padding:12px 14px;color:var(--ink);font-weight:400;line-height:1.45;width:100%}
+.gd-card:hover{background:#fff3d6}
+.gd-rank{position:absolute;top:10px;right:12px;font-size:13px;font-weight:800;color:#c8102e}
+.gd-date{font-size:18px;font-weight:800;color:#1447a6}
+.gd-date.sun{color:#d40000}
+.gd-meta{font-weight:700;color:#0a7a28}
+.gd-tt{font-weight:700;color:#7a4a21}
+.gd-reason{font-size:14.5px;color:var(--muted)}
+.gd-warn{font-size:14px;color:var(--bad);font-weight:600}
+.btn-hoagiai{background:#fff;color:var(--bad);border:1.5px solid var(--bad);padding:4px 12px;font-size:13.5px;border-radius:999px;margin-left:8px;white-space:nowrap}
+#hoaGiai{margin-top:16px}
+#hoaGiai:empty{display:none}
+details{border-top:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:700;color:var(--accent)}
+.profile{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;background:#fffdf8;flex-wrap:wrap}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.links a{flex:1 1 220px;text-align:center;text-decoration:none;font-weight:700;color:var(--accent);border:1.5px solid #d8c9a8;border-radius:12px;padding:13px;background:#fffdf8}
+.luan-summary{background:#fdf3ec;border:1.5px solid #e3b48f;border-radius:14px;padding:14px 18px;margin:12px 0}
+.luan-summary h3{margin-top:0}
+.luan-summary ul,.luan-sec ul{margin:8px 0;padding-left:22px}
+.luan-summary li,.luan-sec li{margin:7px 0}
+.card p,.card li,.warn,.glossary div{text-align:justify;text-justify:inter-word;text-align-last:left}
+.nhatchu,.pillar .row{text-align:center;text-align-last:center}
+.luan-sec{border-top:1px solid var(--line);padding:6px 0 10px}
+.luan-sec h3{margin-top:14px}
+.glossary{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:10px 0}
+.glossary div{background:#fffdf8;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.glossary b{color:var(--accent)}
+footer{text-align:center;color:var(--muted);font-size:14.5px;padding:10px 16px 34px}
+@media(max-width:640px){.gd-list{grid-template-columns:1fr}.cal{gap:4px;padding:6px}.cal button{min-height:92px;padding:5px 4px;border-radius:9px}.cal-day{font-size:16px}.cal-pillar{font-size:11px;white-space:normal;min-height:2.3em;line-height:1.15}.cal-score{font-size:10.5px;padding:2px 5px}.cal-tt{font-size:10.5px;white-space:normal;min-height:2.3em;line-height:1.15}.cal-mark{font-size:12px;top:4px;right:3px}.cal .dow{font-size:12.5px}
+table{min-width:0;font-size:13.5px}th,td{padding:7px 4px;overflow-wrap:anywhere}th{font-size:11.5px;letter-spacing:0}.pillars{grid-template-columns:repeat(2,1fr)}h1{font-size:27px}.pillar .can,.pillar .chi{font-size:30px}body{font-size:16.5px}.score-big{font-size:42px}.bar-row{grid-template-columns:42px 1fr 112px;gap:8px}.bar-val{font-size:14px}.bar-pct{width:40px}}
+@media print{
+  body{background:#fff}
+  .no-print{display:none!important}
+  .card{box-shadow:none;break-inside:auto}
+  h2,h3{break-after:avoid}
+  tr,.pillar,.gd-card{break-inside:avoid}
+  section[hidden]{display:none!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">Phú Toàn</div>
+  <h1>Bát Tự Phú Toàn</h1>
+  <p class="sub">Lá số Tứ Trụ · vận hạn năm, tháng, ngày, giờ</p>
+</header>
+
+<section class="card no-print">
+  <h2>Ngày giờ sinh</h2>
+  <div class="grid">
+    <div><label for="name">Họ tên (không bắt buộc)</label><input id="name" type="text" placeholder="Ví dụ: Nguyễn Văn A" autocomplete="off"></div>
+    <div><label for="gender">Giới tính</label>
+      <select id="gender"><option value="nam">Nam</option><option value="nu">Nữ</option></select></div>
+    <div><label for="date">Ngày sinh (dương lịch)</label><input id="date" type="date" value="1991-06-26"></div>
+    <div><label for="time">Giờ sinh</label><input id="time" type="time" value="10:00"></div>
+    <div><label for="tz">Múi giờ nơi sinh</label>
+      <select id="tz">
+        <option value="7" selected>UTC+7 · Việt Nam</option>
+        <option value="8">UTC+8 · Trung Quốc, Đài Loan, Singapore</option>
+        <option value="9">UTC+9 · Nhật, Hàn</option>
+        <option value="10">UTC+10</option><option value="11">UTC+11</option><option value="12">UTC+12</option>
+        <option value="6">UTC+6</option><option value="5.5">UTC+5:30 · Ấn Độ</option><option value="5">UTC+5</option>
+        <option value="4">UTC+4</option><option value="3">UTC+3</option><option value="2">UTC+2</option>
+        <option value="1">UTC+1</option><option value="0">UTC+0 · Anh</option>
+        <option value="-5">UTC−5 · Mỹ miền Đông</option><option value="-6">UTC−6</option>
+        <option value="-7">UTC−7</option><option value="-8">UTC−8 · Mỹ miền Tây</option>
+        <option value="-10">UTC−10 · Hawaii</option>
+      </select></div>
+  </div>
+  <label class="check"><input id="unknownHour" type="checkbox"> Không rõ giờ sinh (chỉ lập 3 trụ Năm – Tháng – Ngày)</label>
+  <button id="calc" class="big" type="button">Lập lá số &amp; xem vận hạn</button>
+  <p class="err" id="err"></p>
+  <p class="info">Ngày giờ sinh chỉ tính ngay trên máy của bạn, không gửi đi đâu. Điểm số và dụng thần là quy ước của Bát Tự Phú Toàn, ghi rõ ở từng mục.</p>
+</section>
+
+<nav class="tabs no-print" id="tabs" hidden>
+  <button type="button" data-tab="laso" class="active">Lá số</button>
+  <button type="button" data-tab="luangiai">Luận giải chi tiết</button>
+  <button type="button" data-tab="phantich">Phân tích</button>
+  <button type="button" data-tab="vanhan">Vận hạn năm · tháng · ngày · giờ</button>
+  <button type="button" data-tab="ngaydep">Chọn ngày đẹp</button>
+  <button type="button" data-tab="hoso">Hồ sơ &amp; so sánh</button>
+  <button type="button" data-tab="kienthuc">Kiến thức</button>
+</nav>
+
+<section class="card" id="tab-laso" hidden>
+  <h2 id="resultTitle">Lá số Tứ Trụ</h2>
+  <p class="nhatchu" id="nhatChu"></p>
+  <div class="pillars" id="pillars"></div>
+  <div id="warnings"></div>
+  <p class="info" id="jieInfo"></p>
+  <div class="btnrow no-print">
+    <button type="button" id="btnLuanGiai">Đọc luận giải chi tiết</button>
+    <button type="button" class="ghost" id="btnPng">Xuất ảnh tóm tắt PNG</button>
+    <button type="button" class="ghost" id="btnPrint">In / lưu PDF</button>
+    <button type="button" class="ghost" id="btnShare">Sao chép link chia sẻ</button>
+  </div>
+  <p class="info" id="shareNote"></p>
+</section>
+
+<section class="card" id="tab-luangiai" hidden>
+  <h2>Luận giải chi tiết</h2>
+  <p class="info">Viết bằng ngôn ngữ đời thường cho người chưa biết Bát Tự. Mọi thuật ngữ đều được giải thích ngay khi xuất hiện; đây là xu hướng để tham khảo, không phải phán quyết cố định về cuộc đời.</p>
+  <div id="luanGiai"></div>
+</section>
+
+<section class="card" id="tab-phantich" hidden>
+  <h2>Phân tích ngũ hành &amp; dụng thần</h2>
+  <div id="analysis"></div>
+</section>
+
+<section class="card" id="tab-vanhan" hidden>
+  <h2>Vận hạn</h2>
+  <h3>Đại vận 10 năm</h3>
+  <div id="daiVan"></div>
+
+  <h3>Lưu niên — vận theo năm</h3>
+  <div class="grid no-print">
+    <div><label for="vanYear">Năm Can Chi muốn xem (đổi tại Lập Xuân)</label>
+      <input id="vanYear" type="number" min="1900" max="2100" step="1"></div>
+    <div><label>&nbsp;</label><button type="button" id="btnYear" style="width:100%">Xem năm này</button></div>
+  </div>
+  <div id="luuNien"></div>
+
+  <h3>Lưu nguyệt — vận 12 tháng trong năm</h3>
+  <p class="info">Tháng Can Chi đổi tại tiết khí, không theo ngày 1 dương lịch. Điểm tháng là quy ước của Bát Tự Phú Toàn.</p>
+  <div id="luuNguyet"></div>
+
+  <h3>Lưu nhật &amp; lưu thời — vận theo ngày và giờ</h3>
+  <div class="grid no-print">
+    <div><label for="vanDate">Ngày muốn xem</label><input id="vanDate" type="date"></div>
+    <div><label>&nbsp;</label><button type="button" id="btnDay" style="width:100%">Xem ngày này</button></div>
+  </div>
+  <div id="luuNhat"></div>
+  <h3>Lịch điểm từng ngày trong tháng</h3>
+  <p class="info">Bấm một ngày để xem chi tiết ngày và giờ. Dấu ＋ là ngày thuận, · bình hòa, － ngày khó theo lá số của bạn; số trong ô là điểm Bát Tự Phú Toàn chấm, chữ xanh là Can Chi của ngày, chữ nâu là thập thần. Không thay trạch nhật.</p>
+  <div id="monthCal"></div>
+  <div id="hoaGiai"></div>
+
+  <p class="info">Muốn xem ngày tốt chi tiết theo lịch vạn niên (giờ Hoàng đạo, việc thuận lợi, kiêng kỵ) thì mở
+    <a href="https://vophutoan.com/apps/vpt-amlich/" target="_blank" rel="noopener">Vạn Niên Cát Tường</a>.</p>
+</section>
+
+<section class="card" id="tab-ngaydep" hidden>
+  <h2>Chọn ngày đẹp làm việc lớn</h2>
+    <p class="info">Chọn việc lớn sắp làm, Bát Tự Phú Toàn quét các ngày sắp tới, chấm theo điểm ngày của lá số
+  cộng thập thần hợp việc, loại ngày xung thẳng trụ Ngày của bạn, rồi xếp ngày đẹp nhất lên đầu.
+  Đây là cách chọn ngày theo lá số, không thay trạch nhật; việc lớn nên đối chiếu thêm
+  <a href="https://vophutoan.com/apps/vpt-amlich/" target="_blank" rel="noopener">Vạn Niên Cát Tường</a>.</p>
+  <div class="grid no-print">
+    <div><label for="gdActivity">Việc lớn muốn làm</label><select id="gdActivity"></select></div>
+    <div><label for="gdFrom">Tìm từ ngày</label><input id="gdFrom" type="date"></div>
+    <div><label for="gdTo">Đến ngày</label><input id="gdTo" type="date"></div>
+    <div><label>&nbsp;</label><button type="button" id="btnGoodDays" style="width:100%">Tìm ngày đẹp</button></div>
+  </div>
+  <div id="goodDays"></div>
+</section>
+
+<section class="card" id="tab-hoso" hidden>
+  <h2>Hồ sơ gia đình</h2>
+  <p class="info">Hồ sơ lưu ngay trên trình duyệt của máy này (localStorage), không gửi đi đâu. Xóa dữ liệu trình duyệt sẽ mất hồ sơ.</p>
+  <div class="btnrow no-print">
+    <button type="button" id="btnSaveProfile">Lưu hồ sơ đang xem</button>
+  </div>
+  <div id="profiles"></div>
+  <h3>So sánh hai lá số</h3>
+  <div class="grid no-print">
+    <div><label for="cmpA">Người A</label><select id="cmpA"></select></div>
+    <div><label for="cmpB">Người B</label><select id="cmpB"></select></div>
+    <div><label>&nbsp;</label><button type="button" id="btnCompare" style="width:100%">So sánh</button></div>
+  </div>
+  <div id="compareOut"></div>
+</section>
+
+<section class="card" id="tab-kienthuc" hidden>
+  <h2>Kiến thức</h2>
+  <div id="knowledge"></div>
+</section>
+
+<section class="card no-print">
+  <h2>Ứng dụng anh em Phú Toàn</h2>
+  <div class="links">
+    <a href="https://vophutoan.com/apps/vpt-amlich/" target="_blank" rel="noopener">Vạn Niên Cát Tường<br><span class="info">Lịch ngày tốt, giờ Hoàng đạo</span></a>
+    <a href="https://vophutoan.com/apps/vpt-laban/" target="_blank" rel="noopener">Bát Trạch Phú Toàn<br><span class="info">Xem hướng nhà theo cung mệnh</span></a>
+  </div>
+</section>
+
+<footer>Bát Tự Phú Toàn · Công cụ do Võ Phú Toàn biên soạn.<br>Thông tin chỉ mang tính tham khảo. Hãy tham vấn người có kinh nghiệm trước khi làm việc lớn.</footer>
+</div>
+
+<script src="battu-core.js"></script>
+<script src="battu-analysis.js"></script>
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  var C = BatTuCore, A = BatTuAnalysis;
+  var state = {input:null, chart:null, an:null, dv:null, vanYear:null, vanDate:null};
+
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function p2(n){ return (n<10?'0':'')+n; }
+  function fmtLocal(ms, tz){
+    var d = new Date(ms + tz*3600000);
+    return p2(d.getUTCDate())+'/'+p2(d.getUTCMonth()+1)+'/'+d.getUTCFullYear()+' '+p2(d.getUTCHours())+':'+p2(d.getUTCMinutes());
+  }
+  function fmtDateVN(y,m,d){ return p2(d)+'/'+p2(m)+'/'+y; }
+  function ptsClass(s){ return s>=62?'good':(s>=45?'mid':'bad'); }
+  function ptsHTML(s){ return '<span class="pts '+ptsClass(s)+'">'+s+'</span>'; }
+
+  // ---------- Tabs ----------
+  var TAB_IDS = ['laso','luangiai','phantich','vanhan','ngaydep','hoso','kienthuc'];
+  var currentTab = 'laso';
+  function switchTab(tab){
+    currentTab = tab;
+    state.tab = tab;
+    Array.prototype.forEach.call($('tabs').children, function(b){
+      b.classList.toggle('active', b.dataset.tab===tab);
+    });
+    TAB_IDS.forEach(function(t){ $('tab-'+t).hidden = t !== tab; });
+  }
+  $('tabs').addEventListener('click', function(e){
+    var btn = e.target.closest('button[data-tab]'); if(!btn) return;
+    switchTab(btn.dataset.tab);
+  });
+  $('btnLuanGiai').addEventListener('click', function(){
+    switchTab('luangiai');
+    if ($('tab-luangiai').scrollIntoView) $('tab-luangiai').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
+  // ---------- Lá số ----------
+  function pillarHTML(title, p, isDay){
+    if (!p) return '<div class="pillar"><div class="pos">'+title+'</div><div class="can">?</div><div class="meta">Chưa rõ giờ sinh</div></div>';
+    var tang = p.tangCan.map(function(t){ return t.name+' ('+t.thapThan+')'; }).join(' · ');
+    return '<div class="pillar'+(isDay?' day':'')+'">'
+      + '<div class="pos">'+title+'</div>'
+      + '<div class="can el-'+p.canElem+'">'+p.canName+'</div>'
+      + '<div class="meta">'+p.canYY+' '+p.canElem+'</div>'
+      + '<div class="chi el-'+p.chiElem+'">'+p.chiName+'</div>'
+      + '<div class="meta">'+p.chiElem+' · '+C.CON_GIAP[p.chi]+'</div>'
+      + '<span class="tt">'+(isDay?'Nhật chủ':p.thapThan)+'</span>'
+      + '<div class="row">Nạp âm<br><b>'+p.napAm+'</b></div>'
+      + '<div class="row">Tàng can<br>'+tang+'</div>'
+      + '<div class="row">Trường sinh<br><b>'+p.truongSinh+'</b></div></div>';
+  }
+
+  function readInput(){
+    var dv = $('date').value, tv = $('time').value || '12:00';
+    if (!dv) return {error:'Chưa nhập ngày sinh.'};
+    var dp = dv.split('-').map(Number), tp = tv.split(':').map(Number);
+    if (dp[0] < 1900 || dp[0] > 2100) return {error:'Bát Tự Phú Toàn hiện tính năm sinh 1900–2100.'};
+    var chk = new Date(Date.UTC(dp[0],dp[1]-1,dp[2]));
+    if (chk.getUTCFullYear()!==dp[0] || chk.getUTCMonth()!==dp[1]-1 || chk.getUTCDate()!==dp[2])
+      return {error:'Ngày sinh không tồn tại trên lịch, bạn kiểm tra lại nhé.'};
+    if (!(tp[0]>=0 && tp[0]<=23 && (tp[1]||0)>=0 && (tp[1]||0)<=59))
+      return {error:'Giờ sinh không hợp lệ, bạn kiểm tra lại nhé.'};
+    if (!isFinite(parseFloat($('tz').value))) return {error:'Múi giờ nơi sinh không hợp lệ.'};
+    return {name:$('name').value.trim(), gender:$('gender').value,
+      year:dp[0], month:dp[1], day:dp[2], hour:tp[0], minute:tp[1]||0,
+      tzOffsetHours:parseFloat($('tz').value), unknownHour:$('unknownHour').checked};
+  }
+  function fillInput(inp){
+    $('name').value = inp.name||''; $('gender').value = inp.gender||'nam';
+    $('date').value = inp.year+'-'+p2(inp.month)+'-'+p2(inp.day);
+    $('time').value = p2(inp.hour==null?12:inp.hour)+':'+p2(inp.minute||0);
+    $('tz').value = String(inp.tzOffsetHours==null?7:inp.tzOffsetHours);
+    if (!$('tz').value) $('tz').value = '7';
+    $('unknownHour').checked = !!inp.unknownHour;
+    $('time').disabled = !!inp.unknownHour;
+  }
+
+  function run(scroll){
+    var err = $('err'); err.style.display='none';
+    var inp = readInput();
+    if (inp.error){ err.textContent=inp.error; err.style.display='block'; return; }
+    state.input = inp;
+    state.chart = C.compute(inp);
+    state.an = A.analyze(state.chart);
+    state.dv = A.daiVan(state.chart, state.an, inp);
+    var r = state.chart, tz = inp.tzOffsetHours;
+    $('resultTitle').textContent = 'Lá số Tứ Trụ' + (inp.name ? ' · ' + inp.name : '');
+    $('nhatChu').innerHTML = 'Nhật chủ: <b>'+r.nhatChu+'</b> · '+(inp.gender==='nu'?'Nữ':'Nam')
+      +' · sinh '+fmtDateVN(inp.year,inp.month,inp.day)+(inp.unknownHour?' (không rõ giờ)':' lúc '+p2(inp.hour)+':'+p2(inp.minute));
+    $('pillars').innerHTML =
+        pillarHTML('Trụ Năm', r.pillars.year, false)
+      + pillarHTML('Trụ Tháng', r.pillars.month, false)
+      + pillarHTML('Trụ Ngày', r.pillars.day, true)
+      + pillarHTML('Trụ Giờ', r.pillars.hour, false);
+    $('warnings').innerHTML = r.warnings.map(function(w){
+      return '<div class="warn"><b>Lưu ý ranh giới:</b> '+esc(w.text)+'</div>';
+    }).join('');
+    $('jieInfo').textContent = 'Năm Can Chi bắt đầu từ Lập Xuân '+fmtLocal(r.lapXuanUTC,tz)
+      +' (giờ nơi sinh, sai số khoảng ±15 phút). Tháng Can Chi hiện tại mở từ tiết '+r.monthJie
+      +' lúc '+fmtLocal(r.monthJieAtUTC,tz)
+      +(r.nextJie ? ', tiết kế tiếp '+r.nextJie+' lúc '+fmtLocal(r.nextJieAtUTC,tz)+'.' : '.');
+    renderLuanGiai(); renderAnalysis(); renderDaiVan(); renderVan(); renderProfiles();
+    $('tabs').hidden = false;
+    switchTab('laso');
+    if (scroll && $('tabs').scrollIntoView) $('tabs').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  // ---------- Luận giải chi tiết ----------
+  function renderLuanGiai(){
+    var lg = A.luanGiaiChiTiet(state.chart, state.an, state.dv, state.input, new Date().getFullYear());
+    var html = '<div class="luan-summary"><h3>Đọc nhanh trong 1 phút</h3><ul>'
+      + lg.summary.map(function(t){ return '<li>'+esc(t)+'</li>'; }).join('')
+      + '</ul></div>';
+    html += lg.sections.map(function(sec){
+      return '<div class="luan-sec"><h3>'+esc(sec.title)+'</h3>'
+        + sec.paras.map(function(t){ return '<p>'+esc(t)+'</p>'; }).join('')
+        + (sec.bullets && sec.bullets.length
+            ? '<ul>'+sec.bullets.map(function(t){ return '<li>'+esc(t)+'</li>'; }).join('')+'</ul>' : '')
+        + '</div>';
+    }).join('');
+    html += '<div class="luan-sec"><h3>Giải thích thuật ngữ</h3><div class="glossary">'
+      + lg.glossary.map(function(kv){
+          return '<div><b>'+esc(kv[0])+'</b><br>'+esc(kv[1])+'</div>';
+        }).join('')
+      + '</div></div>';
+    html += lg.caveats.map(function(t){
+      return '<div class="warn"><b>Lưu ý:</b> '+esc(t)+'</div>';
+    }).join('');
+    $('luanGiai').innerHTML = html;
+  }
+
+  // ---------- Bước 2: Phân tích ----------
+  function renderAnalysis(){
+    var an = state.an, ch = state.chart;
+    var bars = A.ELEMS.map(function(e){
+      var pct = an.percent[e];
+      var tag = e===an.dung?' · dụng thần':(e===an.hy?' · hỷ thần':(an.ky.indexOf(e)>=0?' · kỵ thần':''));
+      return '<div class="bar-row"><b class="el-'+e+'">'+e+'</b>'
+        +'<div class="bar-track"><div class="bar-fill bg-'+e+'" style="width:'+pct+'%"></div></div>'
+        +'<div class="bar-val"><span class="bar-pct">'+pct.toFixed(0)+'%</span>'+tag+'</div></div>';
+    }).join('');
+    var kyChips = an.ky.map(function(e){ return '<span class="chip ky">Kỵ '+e+'</span>'; }).join('');
+    $('analysis').innerHTML =
+      '<p>Nhật chủ <b class="el-'+an.dayElem+'">'+ch.nhatChu+'</b> — <b>'+an.levelText+'</b>. '
+      +'Lực hỗ trợ (hành cùng loại + hành sinh Nhật chủ) chiếm <b>'+an.supportRatio.toFixed(0)+'%</b> tổng trọng số. '
+      +(an.dacLenh?'Sinh đúng mùa hỗ trợ (đắc lệnh tháng, bản khí chi tháng là '+an.monthMainElem+'). '
+                 :'Không đắc lệnh tháng (bản khí chi tháng là '+an.monthMainElem+'). ')
+      +'Nhật chủ có gốc trong '+an.roots+'/'+an.chiCount+' địa chi, được '+an.exposed+' can khác hỗ trợ lộ trên bề mặt.</p>'
+      +'<div class="bars">'+bars+'</div>'
+      +'<p class="info">Trọng số quy ước của Bát Tự Phú Toàn: can lộ 1,0 điểm; tàng can bản khí 1,0, trung khí 0,5, dư khí 0,3; '
+      +'tàng can chi tháng nhân 1,5 vì lệnh tháng chi phối mùa. Đổi trọng số thì tỷ lệ sẽ khác, nên chỉ đọc mức tương đối.</p>'
+      +'<div class="chips"><span class="chip dung">Dụng thần: '+an.dung+'</span>'
+      +'<span class="chip hy">Hỷ thần: '+an.hy+'</span>'+kyChips+'</div>'
+      + an.reasons.map(function(t){ return '<p>'+esc(t)+'</p>'; }).join('')
+      +'<p><b>Gợi ý theo dụng thần '+an.dung+':</b> màu '+an.dungInfo.mau+'; hướng '+an.dungInfo.huong
+      +'; nghề hợp hành '+an.dung+': '+an.dungInfo.nghe+'.</p>'
+      +'<div class="warn"><b>Lưu ý:</b> dụng thần ở trên là <b>đề xuất theo quy tắc của Bát Tự Phú Toàn</b> (phù ức, bổ khuyết), '
+      +'không phải kết luận duy nhất đúng. Các trường phái Bát Tự có thể chọn dụng thần khác, nhất là lá số trung hòa '
+      +'hoặc cách đặc biệt. Bát Tự Phú Toàn chưa xét điều hậu theo mùa nóng lạnh, tòng cách, hóa cách.</div>';
+  }
+
+  // ---------- Bước 3: Vận hạn ----------
+  function luanHTML(l){
+    return '<p>'+esc(l.summary)+'</p><ul>'
+      +'<li><b>Tiền bạc:</b> '+esc(l.money)+'</li>'
+      +'<li><b>Công việc:</b> '+esc(l.work)+'</li>'
+      +'<li><b>Sức khỏe:</b> '+esc(l.health)+'</li>'
+      +'<li><b>Tình cảm:</b> '+esc(l.love)+'</li></ul>';
+  }
+  function scoreHead(score, title, tt){
+    return '<div class="score-head"><div class="score-big">'+score+'<span class="score-unit">điểm</span></div><div>'
+      +'<div class="score-band">'+esc(title)+' · '+A.band(score)+(tt?hoaGiaiBtn(score,title,tt):'')+'</div>'
+      +'<div class="info">Điểm 0–100 là quy ước của Bát Tự Phú Toàn (nền 50, cộng trừ theo dụng/hỷ/kỵ và hợp xung), để so sánh tương đối giữa các kỳ.</div></div></div>';
+  }
+  function hoaGiaiBtn(score, label, tt){
+    if (score >= 38) return '';
+    return ' <button type="button" class="btn-hoagiai" data-label="'+esc(label)+'" data-tt="'+esc(tt)+'" data-score="'+score+'">Hóa giải</button>';
+  }
+  function showHoaGiai(label, tt, score){
+    var hg = A.hoaGiai(state.chart, state.an, tt, score, label);
+    $('hoaGiai').innerHTML = '<div class="luan-summary"><h3>'+esc(hg.title)+'</h3>'
+      + hg.paras.map(function(t){ return '<p>'+esc(t)+'</p>'; }).join('')
+      + '<ul>'+hg.nen.map(function(t){ return '<li><b>Nên:</b> '+esc(t)+'</li>'; }).join('')
+      + hg.tranh.map(function(t){ return '<li><b>Tránh:</b> '+esc(t)+'</li>'; }).join('')+'</ul></div>';
+    switchTab('vanhan');
+    if ($('hoaGiai').scrollIntoView) $('hoaGiai').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('button.btn-hoagiai') : null;
+    if (!b || !state.chart) return;
+    showHoaGiai(b.dataset.label, b.dataset.tt, Number(b.dataset.score));
+  });
+  function renderDaiVan(){
+    var dv = state.dv, nowYear = new Date().getFullYear();
+    var cur = A.currentDaiVan(dv, state.input, nowYear);
+    var rows = dv.list.map(function(x){
+      var isCur = cur && x.pillar.name===cur.pillar.name && x.ageFrom===cur.ageFrom;
+      return '<tr'+(isCur?' class="cur"':'')+'><td><b>'+x.pillar.name+'</b>'+(isCur?' · đang đi':'')+'</td>'
+        +'<td>'+x.thapThan+'</td><td>'+x.ageFrom.toFixed(0)+'–'+x.ageTo.toFixed(0)+' tuổi<br>'+x.yearFrom+'–'+x.yearTo+'</td>'
+        +'<td>'+ptsHTML(x.score)+'</td>'
+        +'<td>'+A.band(x.score)+hoaGiaiBtn(x.score,'đại vận '+x.pillar.name+' ('+x.yearFrom+'–'+x.yearTo+')',x.thapThan)+'</td></tr>';
+    }).join('');
+    $('daiVan').innerHTML = '<p class="info">'+esc(dv.ruleText)+' Trước tuổi khởi vận, vận khí theo trụ tháng.</p>'
+      +'<div class="tblwrap"><table class="tbl-dv"><tr><th>Đại vận</th><th>Thập thần</th><th>Tuổi · Năm</th><th>Điểm</th><th>Đánh giá</th></tr>'
+      +rows+'</table></div>';
+  }
+  function renderVan(){
+    var y = parseInt($('vanYear').value,10);
+    if (!y || y<1900 || y>2100) y = new Date().getFullYear();
+    state.vanYear = y; $('vanYear').value = y;
+    var ln = A.luuNien(state.chart, state.an, state.dv, state.input, y);
+    $('luuNien').innerHTML = scoreHead(ln.score, 'Năm '+y+' '+ln.pillar.name+' ('+ln.pillar.thapThan+')', ln.pillar.thapThan)
+      + (ln.daiVan ? '<p class="info">Đang đi đại vận '+ln.daiVan.pillar.name+' (điểm '+ln.daiVan.score
+          +'), đóng góp '+(ln.daiVanBonus>=0?'+':'')+ln.daiVanBonus+' vào điểm năm.</p>' : '')
+      + luanHTML(ln.luan)
+      + '<details><summary>Vì sao điểm như vậy?</summary><ul>'
+      + ln.notes.map(function(n){ return '<li>'+esc(n)+'</li>'; }).join('')+'</ul></details>';
+    var lg = A.luuNguyet(state.chart, state.an, y);
+    var tz = state.input.tzOffsetHours;
+    var rows = lg.months.map(function(m){
+      var cls = m===lg.best?' class="best"':(m===lg.worst?' class="worst"':'');
+      var tag = m===lg.best?' · tốt nhất':(m===lg.worst?' · xấu nhất':'');
+      return '<tr'+cls+'><td><b>'+m.pillar.name+'</b>'+tag+'</td><td>'+m.pillar.thapThan+'</td>'
+        +'<td>từ '+m.jie+' '+fmtLocal(m.atUTC,tz)+'</td><td>'+ptsHTML(m.score)+'</td>'
+        +'<td>'+A.band(m.score)+hoaGiaiBtn(m.score,'tháng '+m.pillar.name+' từ tiết '+m.jie,m.pillar.thapThan)+'</td></tr>';
+    }).join('');
+    $('luuNguyet').innerHTML = '<p>Tháng tốt nhất: <b>'+lg.best.pillar.name+'</b> ('+lg.best.score+' điểm, từ tiết '
+      +lg.best.jie+'). Tháng xấu nhất: <b>'+lg.worst.pillar.name+'</b> ('+lg.worst.score+' điểm, từ tiết '+lg.worst.jie+').</p>'
+      +'<div class="tblwrap"><table><tr><th>Tháng Can Chi</th><th>Thập thần</th><th>Bắt đầu</th><th>Điểm</th><th>Đánh giá</th></tr>'
+      +rows+'</table></div>';
+    renderDay();
+    renderGoodDays();
+  }
+  function renderDay(){
+    var dv = $('vanDate').value;
+    var now = new Date();
+    var y,m,d;
+    if (dv){ var p=dv.split('-').map(Number); y=p[0]; m=p[1]; d=p[2]; }
+    else { y=now.getFullYear(); m=now.getMonth()+1; d=now.getDate();
+      $('vanDate').value = y+'-'+p2(m)+'-'+p2(d); }
+    state.vanDate = {y:y,m:m,d:d};
+    var r = A.luuNhat(state.chart, state.an, y, m, d);
+    var isToday = y===now.getFullYear() && m===now.getMonth()+1 && d===now.getDate();
+    var curChi = Math.floor(((now.getHours()+1)%24)/2);
+    var good = r.goodHours.length
+      ? r.goodHours.map(function(h){ return '<b>'+h.pillar.name+'</b> ('+h.range+', '+h.score+' điểm)'; }).join(' · ')
+      : 'không có khung giờ nào đạt từ 62 điểm, chọn giờ điểm cao nhất trong bảng dưới';
+    var rows = r.thoi.hours.map(function(h){
+      var cls = h===r.thoi.best?' class="best"':(h===r.thoi.worst?' class="worst"':'');
+      if (isToday && h.chi===curChi) cls=' class="cur"';
+      var tag = (h===r.thoi.best?' · tốt nhất':'')+(h===r.thoi.worst?' · xấu nhất':'')
+        +(isToday&&h.chi===curChi?' · giờ hiện tại':'');
+      return '<tr'+cls+'><td><b>'+h.pillar.name+'</b>'+tag+'</td><td>'+h.range+'</td>'
+        +'<td>'+h.pillar.thapThan+'</td><td>'+ptsHTML(h.score)+'</td><td>'+esc(h.viec)+hoaGiaiBtn(h.score,'giờ '+h.pillar.name+' ('+h.range+')',h.pillar.thapThan)+'</td></tr>';
+    }).join('');
+    $('luuNhat').innerHTML =
+      scoreHead(r.score, 'Ngày '+fmtDateVN(y,m,d)+' '+r.pillar.name+' ('+r.pillar.thapThan+')'+(isToday?' · hôm nay':''), r.pillar.thapThan)
+      + luanHTML(r.luan)
+      + '<p><b>Nên làm:</b> '+esc(r.nen)+'.</p><p><b>Tránh:</b> '+esc(r.tranh)+'</p>'
+      + '<p><b>Giờ tốt trong ngày theo lá số:</b> '+good+'.</p>'
+      + '<h3>Lưu thời — 12 khung giờ trong ngày</h3>'
+      + '<p class="info">Can giờ tính theo Ngũ Thử Độn từ can ngày. Khung Tý ghi theo Tý sớm của ngày đang xem; '
+      +'phần 23:00–23:59 theo quy ước Bát Tự Phú Toàn thuộc trụ ngày hôm sau. Điểm giờ là quy ước của Bát Tự Phú Toàn, bổ trợ cho lưu nhật, '
+      +'không thay giờ Hoàng đạo của Vạn Niên Cát Tường.</p>'
+      + '<div class="tblwrap"><table><tr><th>Giờ Can Chi</th><th>Khung giờ</th><th>Thập thần</th><th>Điểm</th><th>Việc hợp khung giờ</th></tr>'
+      + rows+'</table></div>'
+      + '<details><summary>Vì sao điểm ngày như vậy?</summary><ul>'
+      + r.notes.map(function(n){ return '<li>'+esc(n)+'</li>'; }).join('')+'</ul></details>';
+    renderMonthCal(y,m,d);
+  }
+  function renderMonthCal(y,m,selDay){
+    var firstDow = (new Date(Date.UTC(y,m-1,1)).getUTCDay()+6)%7; // Thứ Hai = 0
+    var now = new Date();
+    var html = '<div class="cal-head"><span class="cal-title">Tháng '+m+'/'+y+'</span>'
+      + '<div class="cal-legend"><span class="lg-good">＋ Thuận (≥62đ)</span>'
+      + '<span class="lg-mid">· Bình hòa</span><span class="lg-bad">－ Khó (&lt;45đ)</span></div></div>'
+      + '<div class="cal">'
+      + ['T2','T3','T4','T5','T6','T7','CN'].map(function(x){ return '<div class="dow">'+x+'</div>'; }).join('');
+    for (var i=0;i<42;i++){
+      var dt = new Date(Date.UTC(y, m-1, 1-firstDow+i));
+      var cy = dt.getUTCFullYear(), cm = dt.getUTCMonth()+1, cd = dt.getUTCDate();
+      var r = A.luuNhat(state.chart, state.an, cy, cm, cd);
+      var bandCls = r.score>=62?'good':(r.score>=45?'mid':'bad');
+      var mark = bandCls==='good'?'＋':(bandCls==='bad'?'－':'·');
+      var cls = bandCls;
+      if (cm!==m) cls += ' adjacent';
+      if (cy===y && cm===m && cd===selDay) cls += ' sel';
+      if (cy===now.getFullYear() && cm===now.getMonth()+1 && cd===now.getDate()) cls += ' today';
+      html += '<button type="button" class="'+cls+'" data-y="'+cy+'" data-m="'+cm+'" data-day="'+cd+'"'
+        + ' title="'+fmtDateVN(cy,cm,cd)+' · '+esc(r.pillar.name)+' · '+esc(r.pillar.thapThan)+' · '+r.score+'đ">'
+        + '<span class="cal-mark '+bandCls+'">'+mark+'</span>'
+        + '<span class="cal-day'+(i%7===6?' sun':'')+'">'+cd+'</span>'
+        + '<span class="cal-pillar">'+esc(r.pillar.name)+'</span>'
+        + '<span class="cal-score '+bandCls+'">'+r.score+'đ</span>'
+        + '<span class="cal-tt">'+esc(r.pillar.thapThan)+'</span></button>';
+    }
+    html += '</div><p class="info cal-note">Viền đậm là ngày đang chọn, viền gạch đứt là hôm nay. '
+      + 'Ngày tháng kề mờ nhưng vẫn bấm được.</p>';
+    $('monthCal').innerHTML = html;
+    Array.prototype.forEach.call($('monthCal').querySelectorAll('button[data-day]'), function(b){
+      b.addEventListener('click', function(){
+        $('vanDate').value = b.dataset.y+'-'+p2(Number(b.dataset.m))+'-'+p2(Number(b.dataset.day));
+        renderDay();
+        if ($('luuNhat').scrollIntoView) $('luuNhat').scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+  }
+  var DOW_VN = ['Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy','Chủ Nhật'];
+  function renderGoodDays(){
+    if (!state.chart) return;
+    var now = new Date();
+    var from = {y:now.getFullYear(), m:now.getMonth()+1, d:now.getDate()};
+    var fv = $('gdFrom').value;
+    if (fv){ var fp=fv.split('-').map(Number); if (fp[0]) from={y:fp[0],m:fp[1],d:fp[2]}; }
+    var to = null, tv = $('gdTo').value;
+    if (tv){ var tp=tv.split('-').map(Number); if (tp[0]) to={y:tp[0],m:tp[1],d:tp[2]}; }
+    if (!to){ var tdt=new Date(Date.UTC(from.y,from.m-1,from.d+89));
+      to={y:tdt.getUTCFullYear(),m:tdt.getUTCMonth()+1,d:tdt.getUTCDate()}; }
+    var days = Math.round((Date.UTC(to.y,to.m-1,to.d)-Date.UTC(from.y,from.m-1,from.d))/86400000)+1;
+    if (days<1){
+      $('goodDays').innerHTML = '<div class="warn">Ngày kết thúc đang trước ngày bắt đầu. '
+        + 'Bạn chọn lại khoảng từ ngày đến ngày cho đúng thứ tự nhé.</div>';
+      return;
+    }
+    var res = A.findGoodDays(state.chart, state.an, $('gdActivity').value,
+      from.y, from.m, from.d, days, 10);
+    if (res.allXung || !res.results.length){
+      $('goodDays').innerHTML = '<p><b>'+esc(res.activity.name)+'</b> — '+esc(res.activity.why)+'</p>'
+        + '<div class="warn">Khoảng từ '+fmtDateVN(from.y,from.m,from.d)+' đến '+fmtDateVN(to.y,to.m,to.d)
+        + ' ngày nào cũng xung thẳng trụ Ngày của bạn nên Bát Tự Phú Toàn không xếp ngày đẹp trong khoảng này. '
+        + 'Bạn nới khoảng tìm dài hơn nhé.</div>';
+      return;
+    }
+    var top = res.results[0];
+    var html = '<p><b>'+esc(res.activity.name)+'</b> — '+esc(res.activity.why)+'</p>'
+      + '<p class="info">Đã quét '+res.days.toLocaleString('vi-VN')+' ngày từ '+fmtDateVN(from.y,from.m,from.d)+' đến '+fmtDateVN(to.y,to.m,to.d)
+      + (res.excludedXung ? ', loại '+res.excludedXung+' ngày xung trụ Ngày của bạn' : '')
+      + '. Ngày đẹp nhất là <b>'+fmtDateVN(top.y,top.m,top.d)+'</b> ('+DOW_VN[top.dow]+', '+esc(top.pillarName)
+      + ', hợp việc '+top.fit+'đ). Bấm một ngày để xem chi tiết ngày và giờ.</p>'
+      + (top.fit<62 ? '<div class="warn">Trong khoảng này chưa có ngày thật đẹp cho việc này theo lá số của bạn. '
+          + 'Danh sách dưới là những ngày đỡ nhất; nên nới khoảng tìm dài hơn nếu việc chưa gấp.</div>' : '')
+      + '<div class="gd-list">';
+    res.results.forEach(function(r,i){
+      var bandCls = r.fit>=62?'good':(r.fit>=45?'mid':'bad');
+      html += '<button type="button" class="gd-card" data-y="'+r.y+'" data-m="'+r.m+'" data-day="'+r.d+'">'
+        + '<span class="gd-rank">#'+(i+1)+'</span>'
+        + '<span class="gd-date'+(r.dow===6?' sun':'')+'">'+DOW_VN[r.dow]+' '+fmtDateVN(r.y,r.m,r.d)+'</span><br>'
+        + '<span class="gd-meta">Ngày '+esc(r.pillarName)+'</span> · <span class="gd-tt">'+esc(r.thapThan)+'</span> · '
+        + '<span class="cal-score '+bandCls+'">hợp việc '+r.fit+'đ</span> '
+        + '<span class="gd-reason">(điểm ngày '+r.score+'đ)</span>'
+        + (r.reasons.length ? '<br><span class="gd-reason">'+esc(r.reasons.join('. '))+'.</span>' : '')
+        + (r.bestHour ? '<br><span class="gd-reason">Giờ đẹp trong ngày: <b>'+esc(r.bestHour.pillar.name)
+            + '</b> ('+esc(r.bestHour.range)+', '+r.bestHour.score+'đ).</span>' : '')
+        + (r.warnings.length ? '<br><span class="gd-warn">Lưu ý: '+esc(r.warnings.join(' '))+'</span>' : '')
+        + '</button>';
+    });
+    html += '</div>';
+    $('goodDays').innerHTML = html;
+    Array.prototype.forEach.call($('goodDays').querySelectorAll('button[data-day]'), function(b){
+      b.addEventListener('click', function(){
+        $('vanDate').value = b.dataset.y+'-'+p2(Number(b.dataset.m))+'-'+p2(Number(b.dataset.day));
+        switchTab('vanhan');
+        renderDay();
+        if ($('luuNhat').scrollIntoView) $('luuNhat').scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+  }
+
+  // ---------- Bước 4: Hồ sơ, so sánh, xuất ảnh, chia sẻ ----------
+  var LS_KEY = 'battu_profiles_v1';
+  function loadProfiles(){
+    try {
+      var list = JSON.parse(localStorage.getItem(LS_KEY)||'[]');
+      if (!Array.isArray(list)) return [];
+      return list.filter(function(p){ return p && p.year>=1900 && p.year<=2100
+        && p.month>=1 && p.month<=12 && p.day>=1 && p.day<=31; });
+    } catch(e){ return []; }
+  }
+  function saveProfiles(list){ localStorage.setItem(LS_KEY, JSON.stringify(list)); }
+  function profileLabel(p){
+    return (p.name||'(chưa đặt tên)')+' · '+(p.gender==='nu'?'Nữ':'Nam')+' · '
+      +fmtDateVN(p.year,p.month,p.day)+(p.unknownHour?'':' '+p2(p.hour)+':'+p2(p.minute));
+  }
+  function renderProfiles(){
+    var list = loadProfiles();
+    $('profiles').innerHTML = list.length ? list.map(function(p,i){
+      return '<div class="profile"><span><b>'+esc(p.name||'(chưa đặt tên)')+'</b> · '+esc(profileLabel(p).split('· ').slice(1).join('· '))+'</span>'
+        +'<span><button type="button" class="small ghost" data-load="'+i+'">Xem</button> '
+        +'<button type="button" class="small ghost" data-del="'+i+'">Xóa</button></span></div>';
+    }).join('') : '<p class="info">Chưa có hồ sơ nào. Lập lá số rồi bấm “Lưu hồ sơ đang xem”.</p>';
+    var opts = list.map(function(p,i){ return '<option value="'+i+'">'+esc(profileLabel(p))+'</option>'; }).join('');
+    $('cmpA').innerHTML = opts; $('cmpB').innerHTML = opts;
+    if (list.length>1) $('cmpB').selectedIndex = 1;
+    Array.prototype.forEach.call($('profiles').querySelectorAll('button[data-load]'), function(b){
+      b.addEventListener('click', function(){ fillInput(loadProfiles()[Number(b.dataset.load)]); run(true); });
+    });
+    Array.prototype.forEach.call($('profiles').querySelectorAll('button[data-del]'), function(b){
+      b.addEventListener('click', function(){
+        var l=loadProfiles(); l.splice(Number(b.dataset.del),1); saveProfiles(l); renderProfiles();
+      });
+    });
+  }
+  $('btnSaveProfile').addEventListener('click', function(){
+    if (!state.input) return;
+    var list = loadProfiles();
+    var inp = JSON.parse(JSON.stringify(state.input));
+    if (!inp.name) inp.name = 'Hồ sơ '+(list.length+1);
+    list.push(inp); saveProfiles(list); renderProfiles();
+  });
+  $('btnCompare').addEventListener('click', function(){
+    var list = loadProfiles();
+    var a = list[Number($('cmpA').value)], b = list[Number($('cmpB').value)];
+    if (!a || !b){ $('compareOut').innerHTML='<p class="info">Cần lưu ít nhất 2 hồ sơ để so sánh.</p>'; return; }
+    if ($('cmpA').value === $('cmpB').value){
+      $('compareOut').innerHTML='<p class="info">Bạn đang chọn cùng một người ở cả hai ô. Chọn hai hồ sơ khác nhau để so sánh nhé.</p>'; return; }
+    var chA=C.compute(a), chB=C.compute(b);
+    var cmp = A.compare(chA, A.analyze(chA), chB, A.analyze(chB));
+    $('compareOut').innerHTML = scoreHead(cmp.score, 'Độ hợp hai lá số (quy ước Bát Tự Phú Toàn)')
+      + '<p><b>A:</b> '+esc(profileLabel(a))+' — Nhật chủ '+chA.nhatChu+'<br>'
+      + '<b>B:</b> '+esc(profileLabel(b))+' — Nhật chủ '+chB.nhatChu+'</p><ul>'
+      + cmp.notes.map(function(n){ return '<li>'+esc(n)+'</li>'; }).join('')+'</ul>'
+      + '<p class="info">So sánh cơ bản theo chi ngày, Nhật chủ và dụng thần bổ trợ. Không thay việc xem hợp tuổi cưới hỏi đầy đủ.</p>';
+  });
+
+  function exportPNG(){
+    if (!state.chart) return;
+    var inp=state.input, ch=state.chart, an=state.an;
+    var y = state.vanYear || new Date().getFullYear();
+    var ln = A.luuNien(ch, an, state.dv, inp, y);
+    var cv=document.createElement('canvas'); cv.width=1080; cv.height=1350;
+    var x=cv.getContext('2d');
+    x.fillStyle='#faf6ef'; x.fillRect(0,0,1080,1350);
+    x.strokeStyle='#b8860b'; x.lineWidth=6; x.strokeRect(28,28,1024,1294);
+    x.textAlign='center'; x.fillStyle='#8c2f1b';
+    x.font='700 34px system-ui,sans-serif'; x.fillText('BÁT TỰ PHÚ TOÀN',540,105);
+    var pngName = inp.name||'Lá số Tứ Trụ', nameSize = 54;
+    x.font='800 '+nameSize+'px system-ui,sans-serif';
+    while (x.measureText(pngName).width > 940 && nameSize > 26){
+      nameSize -= 4; x.font='800 '+nameSize+'px system-ui,sans-serif';
+    }
+    x.fillText(pngName,540,175);
+    x.fillStyle='#2b2118'; x.font='400 34px system-ui,sans-serif';
+    x.fillText((inp.gender==='nu'?'Nữ':'Nam')+' · sinh '+fmtDateVN(inp.year,inp.month,inp.day)
+      +(inp.unknownHour?'':' lúc '+p2(inp.hour)+':'+p2(inp.minute)),540,230);
+    var names=['Trụ Năm','Trụ Tháng','Trụ Ngày','Trụ Giờ'];
+    var ps=[ch.pillars.year,ch.pillars.month,ch.pillars.day,ch.pillars.hour];
+    ps.forEach(function(p,i){
+      var cx=165+i*250;
+      x.fillStyle='#7a6a58'; x.font='700 28px system-ui,sans-serif';
+      x.fillText(names[i].toUpperCase(),cx,320);
+      x.fillStyle='#2b2118'; x.font='800 64px system-ui,sans-serif';
+      x.fillText(p?p.canName:'?',cx,400);
+      x.fillText(p?p.chiName:'?',cx,480);
+      x.fillStyle='#7a5410'; x.font='600 28px system-ui,sans-serif';
+      x.fillText(p?(i===2?'Nhật chủ':p.thapThan):'chưa rõ giờ',cx,535);
+    });
+    x.fillStyle='#2b2118'; x.font='400 36px system-ui,sans-serif';
+    x.fillText('Nhật chủ '+ch.nhatChu+' · '+an.levelText,540,640);
+    x.fillText('Dụng thần '+an.dung+' · Hỷ thần '+an.hy+' · Kỵ '+an.ky.join(', '),540,700);
+    x.fillText('Màu hợp: '+an.dungInfo.mau,540,760);
+    x.fillText('Hướng hợp: '+an.dungInfo.huong,540,820);
+    x.fillStyle='#8c2f1b'; x.font='800 44px system-ui,sans-serif';
+    x.fillText('Năm '+y+' '+ln.pillar.name+': '+ln.score+'/100 · '+A.band(ln.score),540,930);
+    x.fillStyle='#7a6a58'; x.font='400 28px system-ui,sans-serif';
+    x.fillText('Điểm số và dụng thần là quy ước của Bát Tự Phú Toàn.',540,1190);
+    x.fillText('Thông tin chỉ mang tính tham khảo.',540,1240);
+    var a=document.createElement('a');
+    a.download='bat-tu-phu-toan.png'; a.href=cv.toDataURL('image/png'); a.click();
+  }
+  $('btnPng').addEventListener('click', exportPNG);
+  $('btnPrint').addEventListener('click', function(){
+    TAB_IDS.forEach(function(t){ $('tab-'+t).hidden=false; });
+    window.print();
+  });
+  window.addEventListener('afterprint', function(){ switchTab(currentTab); });
+  // In xong phải trả về đúng một tab đang xem, không để cả 7 tab xếp chồng.
+  window.addEventListener('afterprint', function(){ switchTab(state.tab || 'laso'); });
+  $('btnShare').addEventListener('click', function(){
+    if (!state.input) return;
+    var code = btoa(unescape(encodeURIComponent(JSON.stringify(state.input))));
+    var url = location.href.split('#')[0]+'#'+code;
+    history.replaceState(null,'','#'+code);
+    function done(){ $('shareNote').textContent='Đã sao chép link. Lưu ý: link chứa ngày giờ sinh của người trong lá số, chỉ gửi cho người bạn tin cậy.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(url).then(done, function(){ $('shareNote').textContent=url; });
+    else $('shareNote').textContent=url;
+  });
+
+  // ---------- Kiến thức ----------
+  $('knowledge').innerHTML = [
+    ['Bát Tự là gì?','Bát Tự (Tứ Trụ) ghi thời điểm sinh bằng 4 cặp Can Chi: trụ Năm, trụ Tháng, trụ Ngày, trụ Giờ, tổng 8 chữ. Trụ năm đổi tại Lập Xuân, trụ tháng đổi tại 12 tiết khí, không đổi theo Tết hay ngày 1 dương lịch.'],
+    ['Nhật chủ và thập thần','Can trụ Ngày là Nhật chủ, đại diện chính người đó. Mọi can khác so với Nhật chủ thành 10 thập thần: Tỷ Kiên, Kiếp Tài (cùng hành), Thực Thần, Thương Quan (Nhật chủ sinh ra), Thiên Tài, Chính Tài (Nhật chủ khắc), Thất Sát, Chính Quan (khắc Nhật chủ), Thiên Ấn, Chính Ấn (sinh Nhật chủ).'],
+    ['Ngũ hành vượng nhược, dụng thần','Bát Tự Phú Toàn cộng trọng số ngũ hành trong lá số (can lộ 1,0; tàng can 1,0/0,5/0,3; chi tháng nhân 1,5). Nhật chủ nhược thì đề xuất hành sinh trợ làm dụng thần, Nhật chủ vượng thì đề xuất hành tiết lực, trung hòa thì bổ khuyết hành thiếu nhất. Đây là quy tắc của Bát Tự Phú Toàn; trường phái khác có thể chọn khác, Bát Tự Phú Toàn chưa xét điều hậu, tòng cách, hóa cách.'],
+    ['Đại vận','Mỗi 10 năm đi một trụ đại vận, lấy từ trụ tháng tiến hoặc lùi tùy giới tính và can năm âm dương: nam dương, nữ âm đi thuận; nam âm, nữ dương đi nghịch. Tuổi khởi vận tính từ khoảng cách tới tiết khí, quy ước 3 ngày bằng 1 năm.'],
+    ['Lưu niên, lưu nguyệt, lưu nhật, lưu thời','Lưu niên là trụ Can Chi của năm đang xem, lưu nguyệt của tháng tiết khí, lưu nhật của ngày, lưu thời của khung giờ 2 tiếng. Bát Tự Phú Toàn chấm điểm từng kỳ theo dụng/hỷ/kỵ và hợp xung với lá số. Điểm Bát Tự Phú Toàn chấm là quy ước của Bát Tự Phú Toàn để so sánh tương đối, không phải phán quyết tuyệt đối. Lưu nhật không thay trạch nhật, lưu thời không thay giờ Hoàng đạo.'],
+    ['Chọn ngày đẹp làm việc lớn','Bát Tự Phú Toàn quét khoảng ngày bạn chọn, lấy điểm ngày theo lá số, cộng 12 điểm nếu thập thần của ngày hợp việc (ví dụ cưới hỏi hợp Chính Tài/Chính Quan, khai trương hợp Thực Thần/Thiên Tài), trừ 14 điểm nếu thập thần kỵ việc, và loại hẳn ngày có địa chi xung thẳng trụ Ngày của bạn. Đây là quy ước chọn ngày theo lá số cá nhân, không thay trạch nhật theo Trực, Sao, cát/hung thần; việc lớn nên đối chiếu cả hai.'],
+    ['Quy ước của Bát Tự Phú Toàn, chỗ các trường phái khác nhau','Trụ năm đổi đúng thời khắc Lập Xuân, trụ tháng đúng thời khắc giao tiết, tiết khí tính từ kinh độ Mặt Trời biểu kiến, sai số khoảng ±15 phút. Sinh giờ Tý muộn 23:00–23:59 Bát Tự Phú Toàn tính trụ ngày sang hôm sau, một phái khác giữ ngày cũ, Bát Tự Phú Toàn cảnh báo khi rơi vào khung này. Bát Tự Phú Toàn chưa hiệu chỉnh chân thái dương thời theo kinh độ nơi sinh và chưa tự tra múi giờ lịch sử.'],
+    ['Hóa giải kỳ vận khó','Kỳ nào điểm dưới 38/100 sẽ có nút Hóa giải ngay sau đánh giá. Bấm vào sẽ tới phần chỉ cách đi qua kỳ đó: giảm đúng thập thần đang gây lệch, tăng dụng thần bằng thói quen, màu và hướng gợi ý, giữ sức khỏe, tiền dự phòng và giấy tờ rõ ràng. Bát Tự Phú Toàn không khuyên mua vật phẩm hóa giải đắt tiền chỉ vì một kỳ điểm thấp.'],
+    ['Đọc kết quả thế nào cho đúng?','Xem xu hướng dài hạn ở đại vận trước, rồi mới tới năm, tháng, ngày, giờ. Điểm thấp một ngày không có nghĩa ngày đó xấu với mọi việc; việc lớn nên kết hợp ngày tốt trạch nhật ở Vạn Niên Cát Tường và tham vấn người có kinh nghiệm.']
+  ].map(function(kv,i){
+    return '<details'+(i===0?' open':'')+'><summary>'+kv[0]+'</summary><p>'+kv[1]+'</p></details>';
+  }).join('');
+
+  // ---------- Khởi tạo ----------
+  $('calc').addEventListener('click', function(){ run(true); });
+  $('unknownHour').addEventListener('change', function(){ $('time').disabled = this.checked; });
+  $('btnYear').addEventListener('click', renderVan);
+  $('btnDay').addEventListener('click', renderDay);
+  var now = new Date();
+  $('vanYear').value = now.getFullYear();
+  $('vanDate').value = now.getFullYear()+'-'+p2(now.getMonth()+1)+'-'+p2(now.getDate());
+  $('gdActivity').innerHTML = A.ACTIVITIES.map(function(a){
+    return '<option value="'+a.id+'">'+esc(a.name)+'</option>'; }).join('');
+  $('gdFrom').value = $('vanDate').value;
+  var gdToDate = new Date(now.getFullYear(), now.getMonth(), now.getDate()+89);
+  $('gdTo').value = gdToDate.getFullYear()+'-'+p2(gdToDate.getMonth()+1)+'-'+p2(gdToDate.getDate());
+  $('btnGoodDays').addEventListener('click', renderGoodDays);
+  $('gdActivity').addEventListener('change', renderGoodDays);
+  $('gdFrom').addEventListener('change', renderGoodDays);
+  $('gdTo').addEventListener('change', renderGoodDays);
+  if (location.hash.length > 1){
+    try {
+      var inp = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1)))));
+      if (inp && inp.year) fillInput(inp);
+    } catch(e){ /* hash không phải lá số, bỏ qua */ }
+  }
+  run(false);
+  if (TAB_IDS.indexOf(location.hash.slice(1)) >= 0) switchTab(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>
